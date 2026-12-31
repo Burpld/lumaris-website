@@ -94,6 +94,13 @@ function edge(top, bottom) {
   for (let x = 0; x < 120; x++) { n = (n * 9301 + 49297) % 233280; const v = n / 233280; if (v < 0.5) h = Math.max(1, Math.min(4, h + (v < 0.25 ? 1 : -1))); px += `<rect x="${x}" y="${4 - h}" width="1.05" height="${h + 1}"/>`; }
   return `<div class="edge" style="background:${top}"><svg viewBox="0 0 120 4" preserveAspectRatio="xMinYMax slice" fill="${bottom}" shape-rendering="crispEdges" aria-hidden="true">${px}</svg></div>`;
 }
+// grass on top of dirt, 20 pixels a block
+function ground() {
+  const grass = ['#6fae3c', '#639f35', '#7cbb45'], dirt = ['#7a5636', '#6b4a2e', '#85603e'], low = ['#5a3e27', '#4f3622', '#644630']; let n = 77, s = '';
+  const next = k => (n = (n * 9301 + 49297) % 233280, Math.floor(n / 233280 * k));
+  for (let x = 0; x < 64; x++) { const deep = 1 + next(2); for (let y = 0; y < 6; y++) s += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${(y < deep ? grass : y < 4 ? dirt : y === 4 ? (next(2) ? dirt : low) : next(3) ? ['#3a281a'] : low)[y >= 5 ? 0 : next(3)]}"/>`; }
+  return `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 6" width="1280" height="120" shape-rendering="crispEdges">${s}</svg>`).replace(/'/g, '%27')}')`;
+}
 const DARK = '#242427', LOW = '#1b1b1e', TEAL = '#1c5a63';
 const body = (p, h) => `<img src="https://mc-heads.net/body/${encodeURIComponent(p.uuid)}/${h}" alt="" height="${h}">`;
 const podium = (rows, value) => `<div class="podium">${[1, 0, 2].filter(i => rows[i]).map(i => `<a href="${link(rows[i].name)}" class="p${i + 1}">${body(rows[i], 170)}<div><b>${i + 1}</b><strong>${esc(rows[i].name)}</strong><span>${value(rows[i])}</span></div></a>`).join('')}</div>`;
@@ -126,19 +133,19 @@ let tab = 'level', star = 2, friends = 3;
 
 const draw = {
   home() {
-    const top = board('level').slice(0, 3), games = data ? Object.values(data.byMode || {}).reduce((a, b) => a + b, 0) : 0;
-    const on = (data?.onlinePlayers || []).map(o => players().find(p => p.name === (o?.name || o))).filter(Boolean).slice(0, 16);
-    return `<section class="band" style="background:${TEAL}"><div class="hero"><div>
+    const all = players().sort((x, y) => y.level - x.level), row = list => { const out = []; list.forEach((p, i) => i % 2 ? out.push(p) : out.unshift(p)); return out; };
+    const front = all.filter((_, i) => i % 2 === 0).slice(0, 14), back = all.filter((_, i) => i % 2).slice(0, 13), on = data?.online || 0;
+    const crowd = (list, cls) => `<div class="line ${cls}">${row(list).map(p => `<a href="${link(p.name)}" aria-label="${esc(p.name)}" class="${list.indexOf(p) > 5 ? 'far' : ''}"><span>${esc(p.name)}</span>${body(p, 210)}</a>`).join('')}</div>`;
+    return `<section class="sky"><div>
       <h1>Lumaris</h1>
-      <p class="lead">Minecraft server with Battle Box, Bedwars, Prop Hunt, Party Games and Extraction. For Java.</p>
-      ${SETTINGS.address
-        ? `<div class="join"><p><b>${esc(SETTINGS.address)}</b></p><p>Add it in Minecraft under Multiplayer.</p></div><p><button class="btn" id="copy">Copy address</button></p>`
-        : `<div class="join"><p><b>We're not open yet</b></p><p>Join the Discord, we post the address there.</p></div>`}
-      ${SETTINGS.discord ? `<p><a class="btn" href="${esc(SETTINGS.discord)}">Join the Discord</a></p>` : ''}
-      <div class="now">${[['online', data?.online], ['in a game', data && games], ['have played', data?.totalPlayers]].map(([t, n]) => `<div><b>${n == null ? '-' : num(n)}</b>${t}</div>`).join('')}</div>
-      ${on.length ? `<div class="heads">${on.map(p => `<a href="${link(p.name)}" title="${esc(p.name)}" aria-label="${esc(p.name)}">${face(p)}</a>`).join('')}</div>` : ''}
-    </div><div class="tops"><h2>Top levels</h2>${top.length ? podium(top, r => 'Level ' + num(r.level)) : waiting()}</div></div></section>${edge(TEAL, LOW)}
-    <section class="low"><h2>Games</h2><div class="games">${GAMES.map(g => `<a href="#games-${g.id}" style="--c:${g.color}"><div class="sq">${icon(g.id, g.color, 84)}</div><div><b>${g.name}</b><span>${g.short}</span></div></a>`).join('')}</div></section>`;
+      <p class="lead">Battle Box, Bedwars, Prop Hunt, Party Games and Extraction on one Minecraft server.</p>
+      ${SETTINGS.address ? `<p class="lead"><b>${esc(SETTINGS.address)}</b></p><p><button class="btn dark" id="copy">Copy address</button></p>` : ''}
+      ${SETTINGS.discord ? `<p><a class="btn dark" href="${esc(SETTINGS.discord)}">Join the Discord</a></p>` : ''}
+      <p>${SETTINGS.address ? (on ? on + (on === 1 ? ' person is' : ' people are') + ' playing right now.' : '') : "We're not open yet. The address goes on the Discord when we are."}</p>
+    </div><div class="crowd">${all.length ? crowd(back, 'back') + crowd(front, 'front') : ''}</div></section>
+    <div class="ground" style="background-image:${ground()}"></div>
+    <section class="dirt"><p class="cap">${all.length ? 'These people have all played here. Click someone to see their stats.' : failed ? 'Stats aren\'t loading right now.' : 'Loading...'}</p>
+      <div class="list">${GAMES.map(g => `<a href="#games-${g.id}" style="--c:${g.color}">${icon(g.id, g.color, 64)}<b>${g.name}</b><span>${g.short}</span><i>${g.players}</i></a>`).join('')}</div></section>`;
   },
 
   games() {
