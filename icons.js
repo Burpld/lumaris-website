@@ -1,5 +1,6 @@
 // Icons from the Lumaris resource pack, one hex digit of brightness per pixel. icon() in app.js colours them.
 const ICONS = {
+"pal": ["..ffff..","..f77f..","..ffff..",".cccccc.",".cccccc.","..cccc..","..9..9..","..9..9.."],
 "member": ["........","..1111..",".1ffff1.","1fccccf1",".1fcc81.","..1f81..","...11...","........"],
 "vip": ["...11...","..1ff1..","111f8111","1ffccff1",".1fcc81.",".1f8881.",".1f..f1.",".1....1."],
 "content_creator": [".111111.","1ffffff1","1f1f8c81","1f111f81","1f111f81","1f1ffc81","1ff88881",".111111."],
@@ -11,9 +12,9 @@ const ICONS = {
 "owner": ["1..11..1","1f1ff1f1","1ffccf81","1fcccc81","1f888881",".111111.","........","........"],
 "battlebox": [".......22","......2f2",".....2fd2","....2fd2.","2..2fd2..","222fd2...",".2622....","262.22...","22......."],
 "bedwars": ["....2....","...2f2...","..2fff2..",".2fffff2.","222222222",".2fffff2.",".2ffaaf2.",".2ffaaf2.",".2222222."],
-"prophunt": ["............","............","....ffff....","..ffffffff..",".fff.ff.fff.","fff.ffff.fff","fff.ffff.fff",".fff.ff.fff.","..ffffffff..","....ffff....","............","............"],
+"prophunt": ["............","............","....ffff....","..ffffffff..",".fff4444fff.","fff44f444fff","fff444444fff",".fff4444fff.","..ffffffff..","....ffff....","............","............"],
 "partygames": ["............","............","..ffffffff..",".ffffffffff.","ff.ffffff.ff","f...ffff.f.f","ff.ffffff.ff","ffffffffffff","fff......fff",".f........f.","............","............"],
-"extraction": ["............","............","..ffffffff..",".ff9ffff9ff.","ffff9ff9ffff","999999999999",".fff9ff9fff.","..ff9ff9ff..","...ff99ff...","....ffff....",".....ff.....","............"],
+"extraction": ["............","............","..ffffffff..",".ddffffffaa.","dddffffffaaa",".dddffffaaa.","..ddffffaa..","...dffffa...","....dffa....",".....da.....","............","............"],
 "parkour": ["....2....","...2d2...","..2ddd2..",".2ddddd2.","222dd8222","...2d82..","...2d82..","...2882..","...2222.."],
 "level": [".....ff.....",".....ff.....","....ffff....","ffffffffffff",".ffffffffff.","..ffffffff..","...ffffff...","...ffffff...","..fff..fff..","..ff....ff..",".ff......ff.","............"],
 "trophy": ["............",".ffffffffff.","f..ffffff..f","f..ffffff..f",".f.ffffff.f.","..ffffffff..","....ffff....",".....ff.....",".....ff.....","...ffffff...","...ffffff...","............"],
