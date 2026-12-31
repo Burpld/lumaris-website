@@ -2,7 +2,7 @@
 {
 const SETTINGS = {
   address: '',   // server address. Leave empty until the server is open.
-  discord: '',   // Discord invite link
+  discord: 'https://discord.gg/WeGTMtZXpb',   // Discord invite link
   store: '',     // link to the VIP store
   stats: 'https://raw.githubusercontent.com/Burpld/lumaris-website/stats-data/lumaris.json',
 };
@@ -167,9 +167,9 @@ const draw = {
     <section class="low"><div class="two"><div><h2>Price</h2><div class="price">${money(PRICE.normal)} <small>US a month</small></div>
         <p style="margin-top:14px">Your first month is ${money(PRICE.first)}. During event sales, every month you pay for is ${money(PRICE.first)} too.</p><p>You can also trade 100 Lumens for 30 days of VIP in the game. That counts as a month.</p>
         ${SETTINGS.store ? `<a class="btn" href="${esc(SETTINGS.store)}">Get VIP</a>` : '<p class="mut">VIP is not on sale yet.</p>'}</div>
-      <div><h2>Bring friends, pay less</h2><p>VIPs on the normal price get a code. A friend who uses it pays ${money(PRICE.friend)} a month, and you pay 50 cents less for every friend who is still paying.</p>
+      <div><h2>Bring friends, pay less</h2><p>VIPs on the normal price get a code. A friend who uses it pays ${money(PRICE.friend)} a month for as long as they keep paying, and you pay 50 cents less for every friend who is still paying.</p>
         <label for="friends" id="flabel"></label><input type="range" id="friends" min="0" max="12" value="${friends}"><div class="price" id="yours"></div>
-        <ul style="padding-left:20px;margin:16px 0 0"><li>Your price never goes below ${money(PRICE.lowest)}.</li><li>Codes are for people who never had VIP before.</li><li>If you joined with a code, you don't get one yourself.</li><li>Discounts don't add up. You always pay the lowest price you can get.</li></ul></div></div></section>
+        <ul style="padding-left:20px;margin:16px 0 0"><li>Your price never goes below ${money(PRICE.lowest)}.</li><li>Codes are for people who never had VIP before.</li><li>With the ${money(PRICE.friend)} price you stay on the Copper star, and you don't get a code yourself.</li><li>Discounts don't add up. You always pay the lowest price you can get.</li></ul></div></div></section>
     <section><div class="two"><div><h2>If you stop paying</h2><p>You keep your star at first, then drop one star a month until you are a Member again. Nether stays for two months before it drops.</p>
         <p>You keep the perks of the star you are on. Monthly Sparks, crates and your friend code stop right away. If you start again, you carry on from the start of the star you are on.</p></div>
       <div><h3>Months until you are a Member</h3><div class="steps">${STARS.slice().reverse().map((s, i, all) => { const seq = all.slice(i).flatMap(t => t.name === 'Nether' ? [t, t] : [t]); return `<div><b>${s.name}: ${s.drop}</b><i>${seq.map(t => `<s style="--c:${t.color}"></s>`).join('')}${'<s style="--c:transparent"></s>'.repeat(6 - seq.length)}</i></div>`; }).join('')}</div></div></div></section>
