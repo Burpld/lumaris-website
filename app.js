@@ -11,24 +11,24 @@ const SETTINGS = {
 // partygames.png or extraction.png (16:9). Until then the page shows the game's colour and icon.
 const GAMES = [
   { id: 'battlebox', mode: 'BATTLEBOX', name: 'Battle Box', color: '#ff7b93', players: '4 to 8 players',
-    short: '2 teams, 9 blocks in the middle',
-    text: 'Pick a kit, run to the middle and fill the 9 blocks with your team colour. Kills give points too. First team to 1,500 points wins.',
+    short: 'Fight over 9 blocks in the middle',
+    text: 'Grab a kit and run for the middle. There are 9 blocks there and your team wants all of them in its colour. You get points for kills too, and the first team to 1,500 wins.',
     facts: ['2 teams', '13 kits', '4 maps'] },
   { id: 'bedwars', mode: 'BEDWARS', name: 'Bedwars', color: '#5ab0ff', players: '8 to 16 players',
-    short: 'Protect your bed',
-    text: 'Four islands, four beds. If you die while your bed is still there you respawn in 5 seconds. Once it breaks you only have one life left. Iron and gold are on your island, diamonds and emeralds are further out.',
+    short: 'Break their beds, keep yours',
+    text: 'Everyone starts on their own team island with a bed. As long as it\'s standing you come back 5 seconds after you die, but once somebody breaks it you\'re on your last life. You get iron and gold at home. For diamonds and emeralds you have to leave your island.',
     facts: ['4 teams', 'Item shop', 'Team upgrades'] },
   { id: 'prophunt', mode: 'PROPHUNT', name: 'Prop Hunt', color: '#86f0a0', players: '4 to 12 players',
-    short: 'Turn into a block and hide',
-    text: 'Props get 30 seconds to turn into a block and hide. Then the hunters have 5 minutes to find everybody.',
+    short: 'Hide as a block',
+    text: 'If you\'re a prop, you have 30 seconds to turn into a block and find a good spot before the hunters come looking. They get 5 minutes to find all of you.',
     facts: ['Greenhouse map', 'Bank map'] },
   { id: 'partygames', mode: 'PARTYGAMES', name: 'Party Games', color: '#ffd479', players: '4 to 12 players',
-    short: '13 different minigames',
-    text: 'You play up to 7 of these in a row and get points in each one. Whoever has the most points at the end wins.',
+    short: '13 small games, up to 7 in a row',
+    text: 'There are 13 of these and a match picks up to 7. You collect points in each one and the most points at the end wins, so one bad round of Spleef won\'t ruin it.',
     facts: ['Anvil Rain', 'Color Floor', 'Hole in the Wall', 'Ice Sumo', 'King of the Hill', 'Meteor Mayhem', 'Pig Derby', 'Pillars of Fortune', 'Speed Builders', 'Spleef', 'TNT Run', 'Turf Wars', 'Wool Wars'] },
   { id: 'extraction', mode: 'DESCENT', name: 'Extraction', color: '#c79bff', players: '1 player or more',
-    short: 'A mine with 100 floors',
-    text: 'Go down the mine, dig up ore and fight mobs and bosses. Deeper floors make your bag worth more. Take the lift back up to keep it. If you die, you lose it.',
+    short: 'A mine that goes down 100 floors',
+    text: 'You go down a mine, dig up ore and fight whatever lives there. The deeper you go, the more your bag is worth, but you only keep it if you make it back up in the lift. Die down there and it\'s gone.',
     facts: ['100 floors', 'Bosses', 'Rivals mode with teams'] },
 ];
 
@@ -49,24 +49,24 @@ const STARS = [
 const PRICE = { normal: 10, first: 8, friend: 5, perFriend: 0.5, lowest: 5 };
 
 const RANKS = [
-  ['member', '#a0a6b0', 'Member', 'Plays every game', 'Join the server'],
-  ['v6', '#ffd479', 'VIP', 'Gets the perks on this page', 'Monthly'],
-  ['content_creator', '#ff9ee0', 'Content Creator', 'Gets the Gold perks', 'Makes videos or streams about Lumaris'],
-  ['helper', '#86f0a0', 'Helper', 'Answers questions and checks reports', 'Picked by the team'],
-  ['builder', '#5ab0ff', 'Builder', 'Builds the hub and the maps', 'Picked by the team'],
-  ['admin', '#ff7b93', 'Admin', 'Handles bans and problems', 'Picked by the team'],
-  ['head_builder', '#5ee7ff', 'Head Builder', 'Leads the builders', 'Picked by the team'],
-  ['head_admin', '#ff4d6d', 'Head Admin', 'Leads the staff', 'Picked by the owner'],
+  ['member', '#a0a6b0', 'Member', 'Can play every game', 'Everyone starts here'],
+  ['v6', '#ffd479', 'VIP', 'Has the perks on this page', 'Paid monthly'],
+  ['content_creator', '#ff9ee0', 'Content Creator', 'Has the Gold perks for free', 'For people who make videos or stream on Lumaris'],
+  ['helper', '#86f0a0', 'Helper', 'Ask them if you\'re stuck. They also check reports', 'Picked by the team'],
+  ['builder', '#5ab0ff', 'Builder', 'Made the hub and the maps you play on', 'Picked by the team'],
+  ['admin', '#ff7b93', 'Admin', 'Deals with bans and anything that goes wrong', 'Picked by the team'],
+  ['head_builder', '#5ee7ff', 'Head Builder', 'In charge of the builders', 'Picked by the team'],
+  ['head_admin', '#ff4d6d', 'Head Admin', 'In charge of the staff', 'Picked by the owner'],
   ['owner', '#b388ff', 'Owner', 'Runs Lumaris', ''],
 ];
 
 const RULES = [
-  ['Be kind', 'No insults, bullying, slurs or hate speech.'],
-  ['Keep chat clean', 'No spam, adverts or links to other servers.'],
-  ['Stay safe', 'No threats, and never share private details.'],
-  ['Keep it suitable for everyone', 'This includes names and pictures.'],
-  ['No cheating', 'Getting around a ban with another account counts too.'],
-  ['Problem with staff or a ban?', 'Open a ticket on our Discord.'],
+  ['Don\'t be a jerk', 'No insulting people, no bullying, and no slurs or hate speech.'],
+  ['Don\'t spam', 'That includes ads and links to other servers.'],
+  ['No threats or leaking', 'Don\'t post anybody\'s private info, and keep your own to yourself.'],
+  ['Kids play here too', 'So keep your name, pictures and chat okay for them.'],
+  ['No cheating', 'And if you\'re banned, don\'t come back on another account.'],
+  ['Problem with staff or a ban?', 'Open a ticket on the Discord and tell us what happened.'],
 ];
 
 // ---------------------------------------------------------------- helpers
@@ -125,7 +125,7 @@ const BOARDS = {
   parkour: { name: 'Parkour', color: '#c9d1de', cols: ['', '', 'Best time'], row: r => ['', '', clock(r.ms)] },
 };
 for (const g of GAMES) Object.assign(BOARDS[g.id], { name: g.name, color: g.color });
-const waiting = () => `<p class="mut">${failed ? "Stats aren't loading right now, try again in a minute." : 'Loading...'}</p>`;
+const waiting = () => `<p class="mut">${failed ? "Can't get the stats right now. Try again in a minute." : 'Loading...'}</p>`;
 
 // ---------------------------------------------------------------- pages
 const PAGES = [['home', 'Home'], ['games', 'Games'], ['leaderboards', 'Leaderboards'], ['vip', 'Ranks'], ['rules', 'Rules']];
@@ -138,13 +138,13 @@ const draw = {
     const crowd = (list, cls) => `<div class="line ${cls}">${row(list).map(p => `<a href="${link(p.name)}" aria-label="${esc(p.name)}" class="${list.indexOf(p) > 5 ? 'far' : ''}"><span>${esc(p.name)}</span>${body(p, 210)}</a>`).join('')}</div>`;
     return `<section class="sky"><div>
       <h1>Lumaris</h1>
-      <p class="lead">Battle Box, Bedwars, Prop Hunt, Party Games and Extraction on one Minecraft server.</p>
+      <p class="lead">A Minecraft server with Battle Box, Bedwars, Prop Hunt, Party Games and a very deep mine.</p>
       ${SETTINGS.address ? `<p class="lead"><b>${esc(SETTINGS.address)}</b></p><p><button class="btn dark" id="copy">Copy address</button></p>` : ''}
       ${SETTINGS.discord ? `<p><a class="btn dark" href="${esc(SETTINGS.discord)}">Join the Discord</a></p>` : ''}
-      <p>${SETTINGS.address ? (on ? on + (on === 1 ? ' person is' : ' people are') + ' playing right now.' : '') : "We're not open yet. The address goes on the Discord when we are."}</p>
+      <p>${SETTINGS.address ? (on ? on + (on === 1 ? ' person is' : ' people are') + ' playing right now.' : '') : "We're not open yet. When we are, we'll post the address on the Discord."}</p>
     </div><div class="crowd">${all.length ? crowd(back, 'back') + crowd(front, 'front') : ''}</div></section>
     <div class="ground" style="background-image:${ground()}"></div>
-    <section class="dirt"><p class="cap">${all.length ? 'These people have all played here. Click someone to see their stats.' : failed ? 'Stats aren\'t loading right now.' : 'Loading...'}</p>
+    <section class="dirt"><p class="cap">${all.length ? 'Everyone standing here has played on Lumaris. Click on someone to see their stats.' : failed ? 'Can\'t get the stats right now.' : 'Loading...'}</p>
       <div class="list">${GAMES.map(g => `<a href="#games-${g.id}" style="--c:${g.color}">${icon(g.id, g.color, 64)}<b>${g.name}</b><span>${g.short}</span><i>${g.players}</i></a>`).join('')}</div></section>`;
   },
 
@@ -157,7 +157,7 @@ const draw = {
   leaderboards() {
     const b = BOARDS[tab], rows = board(tab).slice(0, 100);
     return `<section class="band ink" style="--c:${b.color};background:${b.color}"><h1>Leaderboards</h1><div class="tabs">${Object.entries(BOARDS).map(([k, v]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${v.name}</button>`).join('')}</div>
-      ${rows.length ? podium(rows, r => ({ level: 'Level ' + num(r.level), extraction: 'Got out ' + num(r.wins) + (r.wins === 1 ? ' time' : ' times'), parkour: clock(r.ms || 0) }[tab] || b.row(r)[2] + ' ' + b.cols[2].toLowerCase().replace('elo', 'Elo'))) : data ? '<p>Nobody has played this one yet.</p>' : waiting()}</section>${edge(b.color, DARK)}
+      ${rows.length ? podium(rows, r => ({ level: 'Level ' + num(r.level), extraction: 'Got out ' + num(r.wins) + (r.wins === 1 ? ' time' : ' times'), parkour: clock(r.ms || 0) }[tab] || b.row(r)[2] + ' ' + b.cols[2].toLowerCase().replace('elo', 'Elo'))) : data ? '<p>Nobody\'s on this board yet, so first place is free.</p>' : waiting()}</section>${edge(b.color, DARK)}
       <section style="--c:${b.color}"><div class="board">${rows.length ? `<div class="head"><i></i><i></i><i></i>${b.cols.map((c, i) => `<span class="${i < 2 ? 'x' : ''}">${c}</span>`).join('')}</div>` +
         `<div>${rows.map((r, i) => `<a class="row" href="${link(r.name)}"><span class="n">${i + 1}</span>${face(r)}<b>${esc(r.name)}</b>${b.row(r).map((v, j) => `<span class="${j < 2 ? 'x' : 'v'}">${v}</span>`).join('')}</a>`).join('')}</div>` : ''}</div></section>`;
   },
@@ -165,7 +165,7 @@ const draw = {
   player(name) {
     if (!data) return `<section>${waiting()}</section>`;
     const p = players().find(x => x.name.toLowerCase() === name.toLowerCase());
-    if (!p) return `<section><h1>${esc(name)}</h1><p>Can't find anybody with that name. Maybe they never joined, or they hid their stats.</p><a href="#leaderboards">Leaderboards</a></section>`;
+    if (!p) return `<section><h1>${esc(name)}</h1><p>We don't know anyone with that name. Check the spelling. They might also have never joined, or hidden their stats.</p><a href="#leaderboards">Leaderboards</a></section>`;
     const played = GAMES.filter(g => p.modes?.[g.mode]?.games);
     const last = GAMES.flatMap(g => (p.matches?.[g.mode] || []).map(m => ({ ...m, g }))).sort((a, b) => b.t - a.t).slice(0, 12);
     const stat = (t, v) => `<dt>${t}</dt><dd>${v}</dd>`;
@@ -176,35 +176,35 @@ const draw = {
       <p style="margin:8px 0 0">${num(p.xpInto)} of ${num(p.xpNeeded)} XP to the next level. ${num(p.cosmetics?.length)} of ${num(data.cosmeticCatalog?.length)} cosmetics${p.parkour ? '. Parkour ' + clock(p.parkour.ms) + ', place ' + p.parkour.rank : ''}</p></div></div></section>${edge(fav, LOW)}
     <section class="low"><h2>Games</h2>${played.length ? `<div class="cards">${played.map(g => { const m = p.modes[g.mode], x = g.id === 'extraction'; return `<article style="--c:${g.color}"><header><span>${g.name}</span><span>${m.rank ? 'Place ' + m.rank : ''}</span></header><dl>${
         x ? stat('Runs', num(m.games)) + stat('Got out', num(m.wins)) + stat('Died', num(m.losses)) + stat('Kills', num(m.kills))
-          : stat('Elo', num(m.elo)) + stat('Wins', num(m.wins)) + stat('Losses', num(m.losses)) + (g.id === 'partygames' ? stat('Rounds won', num(m.kills)) : stat('Kills', num(m.kills)) + stat('Deaths', num(m.deaths)))}</dl></article>`; }).join('')}</div>` : '<p class="mut">No games played yet.</p>'}</section>
+          : stat('Elo', num(m.elo)) + stat('Wins', num(m.wins)) + stat('Losses', num(m.losses)) + (g.id === 'partygames' ? stat('Rounds won', num(m.kills)) : stat('Kills', num(m.kills)) + stat('Deaths', num(m.deaths)))}</dl></article>`; }).join('')}</div>` : '<p class="mut">Hasn\'t played any games yet.</p>'}</section>
     ${last.length ? `<section><h2>Last matches</h2><div class="last">${last.map(m => `<div style="--c:${m.g.color}"><b>${m.g.name}: ${m.g.id === 'extraction' ? (m.w ? 'got out' : 'died') : m.pl ? 'place ' + m.pl : m.w ? 'won' : 'lost'}</b><small>${new Date(m.t).toLocaleDateString('en', { day: 'numeric', month: 'short' })}${m.e ? ', ' + (m.e > 0 ? '+' : '') + m.e + ' Elo' : ''}</small></div>`).join('')}</div></section>` : ''}`;
   },
 
   vip() {
     return `<div id="stars"></div>
     <section class="low"><div class="two"><div><h2>Price</h2><div class="price">${money(PRICE.normal)} <small>US a month</small></div>
-        <p style="margin-top:14px">First month is ${money(PRICE.first)}. When there's a sale during an event, that month is ${money(PRICE.first)} too, even if you already have VIP.</p>
-        <p>You can also get 30 days of VIP for 100 Lumens in the game. It counts as a month for your Star.</p>
+        <p style="margin-top:14px">Your first month is ${money(PRICE.first)}. We also drop it to ${money(PRICE.first)} when there's an event sale, and you get that price even if you already have VIP.</p>
+        <p>Got 100 Lumens in the game? You can swap them for 30 days of VIP, and it counts as a month for your Star.</p>
         ${SETTINGS.store ? `<a class="btn" href="${esc(SETTINGS.store)}">Get VIP</a>` : '<p><b>You can\'t buy VIP yet.</b></p>'}</div>
-      <div><h2>Friend codes</h2><p>If a friend buys VIP with your code, they pay ${money(PRICE.friend)} a month instead of ${money(PRICE.normal)} for as long as they keep paying. You get 50 cents off for every friend who's still paying.</p>
+      <div><h2>Friend codes</h2><p>Give a friend your code and they pay ${money(PRICE.friend)} a month instead of ${money(PRICE.normal)}, for as long as they keep paying. You get 50 cents off your own VIP for each friend who's still paying.</p>
         <div class="pals" id="pals"></div>
         <label for="friends" id="flabel"></label><input type="range" id="friends" min="0" max="10" value="${friends}"><div class="price" id="yours"></div>
-        <ul style="padding-left:20px;margin:16px 0 0"><li>You can't go under ${money(PRICE.lowest)}.</li><li>Codes only work for people who never had VIP.</li><li>On the ${money(PRICE.friend)} price you stay on the Copper Star and don't get your own code.</li><li>Discounts don't stack, you just get the cheapest one.</li></ul></div></div></section>${edge(LOW, DARK)}
-    <section><div class="two"><div><h2>If you stop paying</h2><p>You go down one Star every month until you're a Member again. Netherite takes two months to drop.</p>
-        <p>You still have the perks of the Star you're on, but the monthly Sparks and crates and your friend code stop right away. If you come back, you continue from that Star.</p></div>
-      <div><h3>Months until you're a Member</h3><div class="steps">${STARS.slice().reverse().map((s, i, all) => { const seq = all.slice(i).flatMap(t => t.name === 'Netherite' ? [t, t] : [t]); return `<div><b>${s.name}: ${s.drop}</b><i>${seq.map(t => `<s style="--c:${t.color}">${icon(t.icon, t.color, 24)}</s>`).join('')}${'<s style="--c:transparent"></s>'.repeat(6 - seq.length)}</i></div>`; }).join('')}</div></div></div></section>${edge(DARK, LOW)}
+        <ul style="padding-left:20px;margin:16px 0 0"><li>The lowest you can get is ${money(PRICE.lowest)}.</li><li>Your friend can't have had VIP before.</li><li>If you're the one paying ${money(PRICE.friend)}, you stay on the Copper Star and don't get a code of your own.</li><li>You can't add discounts together. You just get the cheapest one.</li></ul></div></div></section>${edge(LOW, DARK)}
+    <section><div class="two"><div><h2>If you stop paying</h2><p>You drop one Star for every month you don't pay, until you're back to Member. Netherite hangs on for two months before it drops.</p>
+        <p>You keep the perks of whatever Star you're on. The monthly Sparks and crates stop right away, and so does your friend code. Come back later and you carry on from the Star you had left.</p></div>
+      <div><h3>Months until you're back to Member</h3><div class="steps">${STARS.slice().reverse().map((s, i, all) => { const seq = all.slice(i).flatMap(t => t.name === 'Netherite' ? [t, t] : [t]); return `<div><b>${s.name}: ${s.drop}</b><i>${seq.map(t => `<s style="--c:${t.color}">${icon(t.icon, t.color, 24)}</s>`).join('')}${'<s style="--c:transparent"></s>'.repeat(6 - seq.length)}</i></div>`; }).join('')}</div></div></div></section>${edge(DARK, LOW)}
     <section class="low" id="ranks"><h2>All ranks</h2><div class="ranks">${RANKS.map(([k, c, n, d, h]) => `<div style="--c:${c}"><div class="sq">${icon(k, c, 48)}</div><div><b>${n}</b><p>${d}</p>${h ? `<span>${h}</span>` : ''}</div></div>`).join('')}</div></section>`;
   },
 
   rules() {
     const cols = ['#ff7b93', '#5ab0ff', '#86f0a0', '#ffd479', '#c79bff', '#4fdcc8'];
-    return `<section class="band" style="background:${TEAL}"><h1>Rules</h1><p class="lead">Same rules in the game and on Discord.</p></section>${edge(TEAL, DARK)}<section><ol class="rules">${RULES.map(([t, x], i) => `<li style="--c:${cols[i]}"><b>${i + 1}</b><div><h3>${t}</h3><p>${x}</p></div></li>`).join('')}</ol>${SETTINGS.discord ? `<p style="margin-top:20px"><a class="btn" href="${esc(SETTINGS.discord)}">Join the Discord</a></p>` : ''}</section>`;
+    return `<section class="band" style="background:${TEAL}"><h1>Rules</h1><p class="lead">These count in the game and on the Discord.</p></section>${edge(TEAL, DARK)}<section><ol class="rules">${RULES.map(([t, x], i) => `<li style="--c:${cols[i]}"><b>${i + 1}</b><div><h3>${t}</h3><p>${x}</p></div></li>`).join('')}</ol>${SETTINGS.discord ? `<p style="margin-top:20px"><a class="btn" href="${esc(SETTINGS.discord)}">Join the Discord</a></p>` : ''}</section>`;
   },
 };
 
 function drawStars() {
   const s = STARS[star];
-  $('stars').innerHTML = `<section class="band ink" style="--c:${s.color};background:${s.color}"><h1>VIP</h1><p class="lead">There's one VIP. Your Star changes the longer you have it, and every Star has more perks. No pay to win.</p>
+  $('stars').innerHTML = `<section class="band ink" style="--c:${s.color};background:${s.color}"><h1>VIP</h1><p class="lead">There's only one VIP to buy. The longer you have it, the better your Star gets, and the perks with it. None of them help you win.</p>
     <div class="pick">${STARS.map((x, i) => `<button data-star="${i}" aria-pressed="${i === star}" style="--c:${x.color}">${icon(x.icon, x.color, 52)}<div><b>${x.name}</b><span>${x.when}</span></div></button>`).join('')}</div></section>${edge(s.color, DARK)}
     <section style="--c:${s.color}"><div class="show"><div class="big">${icon(s.icon, s.color, 190)}<div class="chat">${icon(s.icon, s.color, 20)}<b>VIP</b> YourName: gg</div></div>
     <div><h2>${s.name} Star</h2><div class="nums">${[[s.bots, 'bots in private games'], [num(s.sparks), 'Sparks a month'], [s.crates, s.crates > 1 ? 'Lumen Crates a month' : 'Lumen Crate a month'], [s.lists, 'music lists']].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('')}</div>
